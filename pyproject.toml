@@ -1,0 +1,197 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurex"
+version = "0.3.0"
+description = "Open-source brain-computer interface software stack"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Christian Rodriguez", email = "280b9f9b@mail.com" },
+]
+maintainers = [
+    { name = "Christian Rodriguez", email = "280b9f9b@mail.com" },
+]
+requires-python = ">=3.11"
+keywords = [
+    "bci",
+    "eeg",
+    "brain-computer-interface",
+    "neuroscience",
+    "signal-processing",
+    "motor-imagery",
+    "ssvep",
+    "p300",
+    "real-time",
+    "neuroinformatics",
+    "biosignals",
+    "csp",
+    "common-spatial-patterns",
+    "riemannian-geometry",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+brainflow = ["brainflow>=5.10"]
+lsl = ["pylsl>=1.16"]
+viz = [
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+]
+notebook = [
+    "jupyter>=1.0",
+    "ipykernel>=6.27",
+    "ipywidgets>=8.1",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "pytest-benchmark>=4.0",
+    "pytest-xdist>=3.5",
+    "hypothesis>=6.92",
+    "ruff>=0.5",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+    "build>=1.0",
+    "twine>=4.0",
+]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.24",
+    "mkdocs-gen-files>=0.5",
+]
+all = [
+    "neurex[brainflow,lsl,viz,notebook]",
+]
+
+[project.urls]
+Homepage = "https://neurex.health"
+Documentation = "https://docs.neurex.health"
+Repository = "https://github.com/CJRodriguez1919/Neurex"
+Issues = "https://github.com/CJRodriguez1919/Neurex/issues"
+Changelog = "https://github.com/CJRodriguez1919/Neurex/blob/main/CHANGELOG.md"
+
+[project.scripts]
+neurex = "neurex.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["neurex*"]
+
+[tool.setuptools.package-data]
+neurex = ["py.typed", "*.yaml", "registry/schemas/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks/"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "F",     # pyflakes
+    "I",     # isort
+    "B",     # bugbear
+    "UP",    # pyupgrade
+    "C4",    # comprehensions
+    "SIM",   # simplify
+    "RUF",   # ruff-specific
+    "N",     # pep8-naming
+]
+ignore = [
+    "E501",  # line-too-long (handled by formatter)
+    "N803",  # invalid-argument-name (we use single-letter names for math)
+    "N806",  # non-lowercase-variable-in-function (we use X, Y for ML conventions)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802"]
+"benchmarks/*" = ["N802"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["brainflow.*", "pylsl.*", "scipy.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--showlocals",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "hardware: requires real EEG hardware to run",
+    "benchmark: performance benchmarks",
+    "integration: integration tests across modules",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:scipy.*",
+    "ignore::DeprecationWarning:sklearn.*",
+]
+
+[tool.coverage.run]
+source = ["neurex"]
+branch = true
+omit = [
+    "neurex/io/brainflow_adapter.py",
+    "neurex/io/lsl_adapter.py",
+    "*/cli/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@abstractmethod",
+]
+fail_under = 80
+show_missing = true
