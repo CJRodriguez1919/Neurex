@@ -1,0 +1,69 @@
+site_name: Neurex
+site_description: Open-source brain-computer interface software stack
+site_url: https://docs.neurex.health
+repo_name: CJRodriguez1919/Neurex
+repo_url: https://github.com/CJRodriguez1919/Neurex
+copyright: Copyright &copy; 2026 Christian Rodriguez
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/install.md
+      - Quickstart: getting-started/quickstart.md
+      - Hardware compatibility: getting-started/hardware.md
+  - User Guide:
+      - Pipeline overview: guide/pipeline.md
+      - Calibration: guide/calibration.md
+      - Decoders: guide/decoders.md
+      - Filtering: guide/filtering.md
+      - Quality checks: guide/quality.md
+  - Reference:
+      - API: reference/api.md
+      - Algorithm references: reference/papers.md
+  - Architecture:
+      - Design rationale: architecture/index.md
+      - Why CSP+LDA: architecture/csp-vs-deep.md
+      - Latency budget: architecture/latency.md
+  - Project:
+      - Contributing: contributing.md
+      - Changelog: changelog.md
+      - License: license.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - footnotes
