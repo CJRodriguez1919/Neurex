@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / Discussion
+    url: https://github.com/CJRodriguez1919/Neurex/discussions
+    about: Ask a question or discuss usage in GitHub Discussions

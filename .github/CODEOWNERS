@@ -1,0 +1,7 @@
+# Default: maintainer reviews everything
+*       @CJRodriguez1919
+
+# Math-heavy modules: extra care
+/neurex/features/         @CJRodriguez1919
+/neurex/decoders/         @CJRodriguez1919
+/neurex/preprocess/ica.py @CJRodriguez1919
